@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Brasil Uniforme</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>🏢 Brasil Uniforme</h2>
+                <p>Sistema de Gestão</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="home.html" class="active"><span class="icon">📊</span> Dashboard</a></li>
+                <li><a href="funcionarios.html"><span class="icon">👥</span> Funcionários</a></li>
+                <li><a href="produtos.html"><span class="icon">👔</span> Produtos</a></li>
+                <li><a href="pedidos.html"><span class="icon">📦</span> Pedidos</a></li>
+                <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
+                <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
+                <li><a href="financeiro.html"><span class="icon">💰</span> Financeiro</a></li>
+                <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span>Bem-vindo, Admin</span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>150</h3>
+                            <p>Pedidos Ativos</p>
+                        </div>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>85</h3>
+                            <p>Clientes</p>
+                        </div>
+                        <div class="stat-icon">🏪</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>320</h3>
+                            <p>Produtos</p>
+                        </div>
+                        <div class="stat-icon">👔</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>42</h3>
+                            <p>Funcionários</p>
+                        </div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Pedidos Recentes</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Data</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#001</td>
+                                    <td>Empresa ABC Ltda</td>
+                                    <td>20/11/2025</td>
+                                    <td>R$ 5.200,00</td>
+                                    <td><span style="color: #28a745;">✓ Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#002</td>
+                                    <td>Construtora XYZ</td>
+                                    <td>19/11/2025</td>
+                                    <td>R$ 8.900,00</td>
+                                    <td><span style="color: #ffc107;">⏱ Processando</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#003</td>
+                                    <td>Hospital São José</td>
+                                    <td>18/11/2025</td>
+                                    <td>R$ 12.500,00</td>
+                                    <td><span style="color: #28a745;">✓ Concluído</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

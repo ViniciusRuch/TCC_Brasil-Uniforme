@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Pedidos - Brasil Uniforme</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>🏢 Brasil Uniforme</h2>
+                <p>Sistema de Gestão</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="home.html"><span class="icon">📊</span> Dashboard</a></li>
+                <li><a href="funcionarios.html"><span class="icon">👥</span> Funcionários</a></li>
+                <li><a href="produtos.html"><span class="icon">👔</span> Produtos</a></li>
+                <li><a href="pedidos.html" class="active"><span class="icon">📦</span> Pedidos</a></li>
+                <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
+                <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
+                <li><a href="financeiro.html"><span class="icon">💰</span> Financeiro</a></li>
+                <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Cadastro de Pedidos</h1>
+                <div class="user-info">
+                    <span>Admin</span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Novo Pedido</h2>
+                    </div>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="numeroPedido">Número do Pedido *</label>
+                                <input type="text" id="numeroPedido" placeholder="Ex: #001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dataPedido">Data do Pedido *</label>
+                                <input type="date" id="dataPedido" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cliente">Cliente *</label>
+                                <select id="cliente" required>
+                                    <option value="">Selecione o cliente...</option>
+                                    <option value="1">Empresa ABC Ltda</option>
+                                    <option value="2">Construtora XYZ</option>
+                                    <option value="3">Hospital São José</option>
+                                    <option value="4">Restaurante Sabor & Cia</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendedor">Vendedor Responsável</label>
+                                <select id="vendedor">
+                                    <option value="">Selecione...</option>
+                                    <option value="1">João Silva</option>
+                                    <option value="2">Maria Santos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="produto">Produtos do Pedido</label>
+                            <select id="produto">
+                                <option value="">Adicionar produto...</option>
+                                <option value="1">Camisa Polo Azul - M</option>
+                                <option value="2">Calça Social Preta - 42</option>
+                                <option value="3">Jaleco Branco - G</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quantidade">Quantidade</label>
+                                <input type="number" id="quantidade" placeholder="0" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="valorUnitario">Valor Unitário (R$)</label>
+                                <input type="number" id="valorUnitario" placeholder="0,00" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="desconto">Desconto (%)</label>
+                                <input type="number" id="desconto" placeholder="0" min="0" max="100" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="valorTotal">Valor Total (R$)</label>
+                                <input type="number" id="valorTotal" placeholder="0,00" step="0.01" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formaPagamento">Forma de Pagamento *</label>
+                                <select id="formaPagamento" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="dinheiro">Dinheiro</option>
+                                    <option value="pix">PIX</option>
+                                    <option value="cartao">Cartão de Crédito</option>
+                                    <option value="boleto">Boleto</option>
+                                    <option value="transferencia">Transferência</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="statusPedido">Status do Pedido</label>
+                                <select id="statusPedido">
+                                    <option value="pendente">Pendente</option>
+                                    <option value="processando">Processando</option>
+                                    <option value="producao">Em Produção</option>
+                                    <option value="pronto">Pronto para Entrega</option>
+                                    <option value="entregue">Entregue</option>
+                                    <option value="cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dataEntrega">Data de Entrega Prevista</label>
+                            <input type="date" id="dataEntrega">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacoes">Observações</label>
+                            <textarea id="observacoes" placeholder="Observações adicionais sobre o pedido..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">Salvar Pedido</button>
+                            <button type="reset" class="btn btn-secondary">Limpar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Pedidos Cadastrados</h2>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar pedido...">
+                        <button class="btn btn-primary">Buscar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nº Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Data</th>
+                                    <th>Valor Total</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#001</td>
+                                    <td>Empresa ABC Ltda</td>
+                                    <td>20/11/2025</td>
+                                    <td>R$ 5.200,00</td>
+                                    <td><span style="color: #28a745;">Concluído</span></td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Ver</button>
+                                        <button class="btn btn-sm btn-delete">Cancelar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#002</td>
+                                    <td>Construtora XYZ</td>
+                                    <td>19/11/2025</td>
+                                    <td>R$ 8.900,00</td>
+                                    <td><span style="color: #ffc107;">Processando</span></td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Ver</button>
+                                        <button class="btn btn-sm btn-delete">Cancelar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

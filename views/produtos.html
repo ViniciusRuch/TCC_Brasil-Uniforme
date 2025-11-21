@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos - Brasil Uniforme</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>🏢 Brasil Uniforme</h2>
+                <p>Sistema de Gestão</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="home.html"><span class="icon">📊</span> Dashboard</a></li>
+                <li><a href="funcionarios.html"><span class="icon">👥</span> Funcionários</a></li>
+                <li><a href="produtos.html" class="active"><span class="icon">👔</span> Produtos</a></li>
+                <li><a href="pedidos.html"><span class="icon">📦</span> Pedidos</a></li>
+                <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
+                <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
+                <li><a href="financeiro.html"><span class="icon">💰</span> Financeiro</a></li>
+                <li><a href="javascript:void(0)" onclick="logout()"><span class="icon">🚪</span> Sair</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Cadastro de Produtos</h1>
+                <div class="user-info">
+                    <span>Admin</span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Loading Indicator -->
+                <div id="loading" style="display: none; text-align: center; padding: 20px;">
+                    <p>Carregando...</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Novo Produto</h2>
+                    </div>
+                    <form id="formProduto">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nomeProduto">Nome do Produto *</label>
+                                <input type="text" id="nomeProduto" placeholder="Ex: Camisa Polo Azul" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="codigo">Código/SKU *</label>
+                                <input type="text" id="codigo" placeholder="Ex: POLO-AZ-M" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="categoria">Categoria *</label>
+                                <select id="categoria" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="camisas">Camisas</option>
+                                    <option value="calcas">Calças</option>
+                                    <option value="jaleco">Jaleco</option>
+                                    <option value="jaquetas">Jaquetas</option>
+                                    <option value="acessorios">Acessórios</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tipo">Tipo</label>
+                                <select id="tipo">
+                                    <option value="masculino">Masculino</option>
+                                    <option value="feminino">Feminino</option>
+                                    <option value="unissex">Unissex</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tamanho">Tamanho</label>
+                                <select id="tamanho">
+                                    <option value="pp">PP</option>
+                                    <option value="p">P</option>
+                                    <option value="m">M</option>
+                                    <option value="g">G</option>
+                                    <option value="gg">GG</option>
+                                    <option value="xgg">XGG</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="cor">Cor</label>
+                                <input type="text" id="cor" placeholder="Ex: Azul Marinho">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preco">Preço de Venda (R$) *</label>
+                                <input type="number" id="preco" placeholder="0,00" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="custo">Custo (R$)</label>
+                                <input type="number" id="custo" placeholder="0,00" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="estoque">Quantidade em Estoque *</label>
+                                <input type="number" id="estoque" placeholder="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="estoqueMinimo">Estoque Mínimo</label>
+                                <input type="number" id="estoqueMinimo" placeholder="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricao">Descrição</label>
+                            <textarea id="descricao" placeholder="Descrição detalhada do produto..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">Salvar Produto</button>
+                            <button type="reset" class="btn btn-secondary">Limpar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Lista de Produtos -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Produtos Cadastrados</h2>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar produto...">
+                        <button id="btnBuscar" class="btn btn-primary">Buscar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Categoria</th>
+                                    <th>Tamanho</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 20px;">
+                                        Carregando produtos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="../config/firebase-config.js"></script>
+    
+    <script src="../controllers/AuthController.js"></script>
+    
+    <script src="../models/Produto.js"></script>
+    
+    <script src="../controllers/ProdutoController.js"></script>
+    
+    <script>
+        authController.protegerPagina();
+    </script>
+</body>
+</html>

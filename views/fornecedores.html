@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Fornecedores - Brasil Uniforme</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>🏢 Brasil Uniforme</h2>
+                <p>Sistema de Gestão</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="home.html"><span class="icon">📊</span> Dashboard</a></li>
+                <li><a href="funcionarios.html"><span class="icon">👥</span> Funcionários</a></li>
+                <li><a href="produtos.html"><span class="icon">👔</span> Produtos</a></li>
+                <li><a href="pedidos.html"><span class="icon">📦</span> Pedidos</a></li>
+                <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
+                <li><a href="fornecedores.html" class="active"><span class="icon">🚚</span> Fornecedores</a></li>
+                <li><a href="financeiro.html"><span class="icon">💰</span> Financeiro</a></li>
+                <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Cadastro de Fornecedores</h1>
+                <div class="user-info">
+                    <span>Admin</span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Novo Fornecedor</h2>
+                    </div>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="razaoSocial">Razão Social *</label>
+                                <input type="text" id="razaoSocial" placeholder="Digite a razão social" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nomeFantasia">Nome Fantasia</label>
+                                <input type="text" id="nomeFantasia" placeholder="Digite o nome fantasia">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cnpjFornecedor">CNPJ *</label>
+                                <input type="text" id="cnpjFornecedor" placeholder="00.000.000/0000-00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inscricaoEstadualFornecedor">Inscrição Estadual</label>
+                                <input type="text" id="inscricaoEstadualFornecedor" placeholder="000.000.000.000">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="emailFornecedor">E-mail *</label>
+                                <input type="email" id="emailFornecedor" placeholder="email@fornecedor.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefoneFornecedor">Telefone *</label>
+                                <input type="tel" id="telefoneFornecedor" placeholder="(00) 0000-0000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="celularFornecedor">Celular</label>
+                                <input type="tel" id="celularFornecedor" placeholder="(00) 00000-0000">
+                            </div>
+                            <div class="form-group">
+                                <label for="responsavel">Pessoa Responsável</label>
+                                <input type="text" id="responsavel" placeholder="Nome do responsável">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="segmento">Segmento / Produtos Fornecidos *</label>
+                            <select id="segmento" required>
+                                <option value="">Selecione...</option>
+                                <option value="tecidos">Tecidos</option>
+                                <option value="aviamentos">Aviamentos</option>
+                                <option value="bordados">Bordados e Silk</option>
+                                <option value="uniformes">Uniformes Prontos</option>
+                                <option value="embalagens">Embalagens</option>
+                                <option value="etiquetas">Etiquetas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="enderecoFornecedor">Endereço Completo</label>
+                            <input type="text" id="enderecoFornecedor" placeholder="Rua, número, complemento">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bairroFornecedor">Bairro</label>
+                                <input type="text" id="bairroFornecedor" placeholder="Nome do bairro">
+                            </div>
+                            <div class="form-group">
+                                <label for="cidadeFornecedor">Cidade</label>
+                                <input type="text" id="cidadeFornecedor" placeholder="Nome da cidade">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="estadoFornecedor">Estado</label>
+                                <select id="estadoFornecedor">
+                                    <option value="">Selecione...</option>
+                                    <option value="AC">Acre</option>
+                                    <option value="AL">Alagoas</option>
+                                    <option value="AP">Amapá</option>
+                                    <option value="AM">Amazonas</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="CE">Ceará</option>
+                                    <option value="DF">Distrito Federal</option>
+                                    <option value="ES">Espírito Santo</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="MA">Maranhão</option>
+                                    <option value="MT">Mato Grosso</option>
+                                    <option value="MS">Mato Grosso do Sul</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="PA">Pará</option>
+                                    <option value="PB">Paraíba</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="PE">Pernambuco</option>
+                                    <option value="PI">Piauí</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="RN">Rio Grande do Norte</option>
+                                    <option value="RS">Rio Grande do Sul</option>
+                                    <option value="RO">Rondônia</option>
+                                    <option value="RR">Roraima</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="SE">Sergipe</option>
+                                    <option value="TO">Tocantins</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="cepFornecedor">CEP</label>
+                                <input type="text" id="cepFornecedor" placeholder="00000-000">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prazoEntrega">Prazo de Entrega (dias)</label>
+                                <input type="number" id="prazoEntrega" placeholder="0" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="formaPagamentoFornecedor">Forma de Pagamento</label>
+                                <select id="formaPagamentoFornecedor">
+                                    <option value="">Selecione...</option>
+                                    <option value="avista">À Vista</option>
+                                    <option value="30dias">30 dias</option>
+                                    <option value="60dias">60 dias</option>
+                                    <option value="90dias">90 dias</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacoesFornecedor">Observações</label>
+                            <textarea id="observacoesFornecedor" placeholder="Observações sobre o fornecedor..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">Salvar Fornecedor</button>
+                            <button type="reset" class="btn btn-secondary">Limpar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Lista de Fornecedores -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Fornecedores Cadastrados</h2>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar fornecedor...">
+                        <button class="btn btn-primary">Buscar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Razão Social</th>
+                                    <th>CNPJ</th>
+                                    <th>Segmento</th>
+                                    <th>E-mail</th>
+                                    <th>Telefone</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tecidos Brasil S/A</td>
+                                    <td>11.222.333/0001-44</td>
+                                    <td>Tecidos</td>
+                                    <td>vendas@tecidosbrasil.com</td>
+                                    <td>(11) 3456-7890</td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Editar</button>
+                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Aviamentos Express Ltda</td>
+                                    <td>22.333.444/0001-55</td>
+                                    <td>Aviamentos</td>
+                                    <td>contato@aviamentosexp.com</td>
+                                    <td>(11) 2345-6789</td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Editar</button>
+                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

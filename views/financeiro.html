@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro - Brasil Uniforme</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>🏢 Brasil Uniforme</h2>
+                <p>Sistema de Gestão</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="home.html"><span class="icon">📊</span> Dashboard</a></li>
+                <li><a href="funcionarios.html"><span class="icon">👥</span> Funcionários</a></li>
+                <li><a href="produtos.html"><span class="icon">👔</span> Produtos</a></li>
+                <li><a href="pedidos.html"><span class="icon">📦</span> Pedidos</a></li>
+                <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
+                <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
+                <li><a href="financeiro.html" class="active"><span class="icon">💰</span> Financeiro</a></li>
+                <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Gestão Financeira</h1>
+                <div class="user-info">
+                    <span>Admin</span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #28a745, #20c997);">
+                        <div class="stat-info">
+                            <h3>R$ 125.400,00</h3>
+                            <p>Receitas do Mês</p>
+                        </div>
+                        <div class="stat-icon">💵</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #dc3545, #c82333);">
+                        <div class="stat-info">
+                            <h3>R$ 68.200,00</h3>
+                            <p>Despesas do Mês</p>
+                        </div>
+                        <div class="stat-icon">💸</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #0066cc, #004d99);">
+                        <div class="stat-info">
+                            <h3>R$ 57.200,00</h3>
+                            <p>Lucro do Mês</p>
+                        </div>
+                        <div class="stat-icon">📈</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #ffc107, #ff9800);">
+                        <div class="stat-info">
+                            <h3>R$ 34.800,00</h3>
+                            <p>Contas a Receber</p>
+                        </div>
+                        <div class="stat-icon">⏰</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Novo Lançamento Financeiro</h2>
+                    </div>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tipoLancamento">Tipo de Lançamento *</label>
+                                <select id="tipoLancamento" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="receita">Receita</option>
+                                    <option value="despesa">Despesa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dataLancamento">Data *</label>
+                                <input type="date" id="dataLancamento" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="categoria">Categoria *</label>
+                                <select id="categoria" required>
+                                    <option value="">Selecione...</option>
+                                    <optgroup label="Receitas">
+                                        <option value="venda">Venda de Produtos</option>
+                                        <option value="servicos">Prestação de Serviços</option>
+                                        <option value="outras-receitas">Outras Receitas</option>
+                                    </optgroup>
+                                    <optgroup label="Despesas">
+                                        <option value="salarios">Salários</option>
+                                        <option value="fornecedores">Pagamento Fornecedores</option>
+                                        <option value="aluguel">Aluguel</option>
+                                        <option value="energia">Energia Elétrica</option>
+                                        <option value="agua">Água</option>
+                                        <option value="telefone">Telefone/Internet</option>
+                                        <option value="impostos">Impostos</option>
+                                        <option value="manutencao">Manutenção</option>
+                                        <option value="marketing">Marketing</option>
+                                        <option value="outras-despesas">Outras Despesas</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="descricao">Descrição *</label>
+                                <input type="text" id="descricao" placeholder="Descrição do lançamento" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="valor">Valor (R$) *</label>
+                                <input type="number" id="valor" placeholder="0,00" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="formaPagamento">Forma de Pagamento *</label>
+                                <select id="formaPagamento" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="dinheiro">Dinheiro</option>
+                                    <option value="pix">PIX</option>
+                                    <option value="cartao-credito">Cartão de Crédito</option>
+                                    <option value="cartao-debito">Cartão de Débito</option>
+                                    <option value="boleto">Boleto</option>
+                                    <option value="transferencia">Transferência Bancária</option>
+                                    <option value="cheque">Cheque</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="conta">Conta Bancária</label>
+                                <select id="conta">
+                                    <option value="">Selecione...</option>
+                                    <option value="bb">Banco do Brasil - CC 12345-6</option>
+                                    <option value="caixa">Caixa Econômica - CC 98765-4</option>
+                                    <option value="bradesco">Bradesco - CC 11111-2</option>
+                                    <option value="caixa-interno">Caixa Interno</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Status *</label>
+                                <select id="status" required>
+                                    <option value="pago">Pago</option>
+                                    <option value="pendente">Pendente</option>
+                                    <option value="atrasado">Atrasado</option>
+                                    <option value="cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clienteFornecedor">Cliente / Fornecedor</label>
+                                <input type="text" id="clienteFornecedor" placeholder="Nome do cliente ou fornecedor">
+                            </div>
+                            <div class="form-group">
+                                <label for="numeroDocumento">Nº Documento</label>
+                                <input type="text" id="numeroDocumento" placeholder="NF, recibo, etc.">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacoes">Observações</label>
+                            <textarea id="observacoes" placeholder="Observações adicionais..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">Salvar Lançamento</button>
+                            <button type="reset" class="btn btn-secondary">Limpar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Extrato de Movimentações</h2>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="date" placeholder="Data Início">
+                        <input type="date" placeholder="Data Fim">
+                        <select style="max-width: 200px;">
+                            <option value="">Todas as Categorias</option>
+                            <option value="receita">Receitas</option>
+                            <option value="despesa">Despesas</option>
+                        </select>
+                        <button class="btn btn-primary">Filtrar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Tipo</th>
+                                    <th>Categoria</th>
+                                    <th>Descrição</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>20/11/2025</td>
+                                    <td><span style="color: #28a745; font-weight: bold;">▲ Receita</span></td>
+                                    <td>Venda de Produtos</td>
+                                    <td>Pedido #001 - Empresa ABC</td>
+                                    <td style="color: #28a745; font-weight: bold;">+ R$ 5.200,00</td>
+                                    <td><span style="color: #28a745;">✓ Pago</span></td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Ver</button>
+                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>19/11/2025</td>
+                                    <td><span style="color: #dc3545; font-weight: bold;">▼ Despesa</span></td>
+                                    <td>Fornecedores</td>
+                                    <td>Compra de Tecidos - Tecidos Brasil</td>
+                                    <td style="color: #dc3545; font-weight: bold;">- R$ 3.400,00</td>
+                                    <td><span style="color: #28a745;">✓ Pago</span></td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Ver</button>
+                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>18/11/2025</td>
+                                    <td><span style="color: #28a745; font-weight: bold;">▲ Receita</span></td>
+                                    <td>Venda de Produtos</td>
+                                    <td>Pedido #002 - Construtora XYZ</td>
+                                    <td style="color: #28a745; font-weight: bold;">+ R$ 8.900,00</td>
+                                    <td><span style="color: #ffc107;">⏱ Pendente</span></td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Ver</button>
+                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>15/11/2025</td>
+                                    <td><span style="color: #dc3545; font-weight: bold;">▼ Despesa</span></td>
+                                    <td>Salários</td>
+                                    <td>Pagamento Folha - Novembro/2025</td>
+                                    <td style="color: #dc3545; font-weight: bold;">- R$ 28.500,00</td>
+                                    <td><span style="color: #28a745;">✓ Pago</span></td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Ver</button>
+                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10/11/2025</td>
+                                    <td><span style="color: #dc3545; font-weight: bold;">▼ Despesa</span></td>
+                                    <td>Aluguel</td>
+                                    <td>Aluguel Loja - Novembro/2025</td>
+                                    <td style="color: #dc3545; font-weight: bold;">- R$ 4.500,00</td>
+                                    <td><span style="color: #28a745;">✓ Pago</span></td>
+                                    <td class="actions">
+                                        <button class="btn btn-sm btn-edit">Ver</button>
+                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Contas a Receber</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Vencimento</th>
+                                        <th>Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Hospital São José</td>
+                                        <td>25/11/2025</td>
+                                        <td style="color: #28a745;">R$ 12.500,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Restaurante Sabor & Cia</td>
+                                        <td>28/11/2025</td>
+                                        <td style="color: #28a745;">R$ 6.800,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Escola Aprender</td>
+                                        <td>30/11/2025</td>
+                                        <td style="color: #28a745;">R$ 15.500,00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Contas a Pagar</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Fornecedor</th>
+                                        <th>Vencimento</th>
+                                        <th>Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Aviamentos Express</td>
+                                        <td>22/11/2025</td>
+                                        <td style="color: #dc3545;">R$ 4.200,00</td>
+                                    </tr>
+                                    <tr style="background-color: #ffe6e6;">
+                                        <td>Energia Elétrica</td>
+                                        <td>18/11/2025</td>
+                                        <td style="color: #dc3545; font-weight: bold;">R$ 1.850,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Água e Esgoto</td>
+                                        <td>25/11/2025</td>
+                                        <td style="color: #dc3545;">R$ 380,00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
