@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Pedidos - Brasil Uniforme</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
     <div class="dashboard">
@@ -21,7 +21,7 @@
                 <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
                 <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
                 <li><a href="financeiro.html"><span class="icon">💰</span> Financeiro</a></li>
-                <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
+                <li><a href="javascript:void(0)" onclick="logout()"><span class="icon">🚪</span> Sair</a></li>
             </ul>
         </aside>
 
@@ -35,15 +35,19 @@
             </header>
 
             <div class="content">
+                <div id="loading" style="display: none;">
+                    <p>Carregando...</p>
+                </div>
+
                 <div class="card">
                     <div class="card-header">
                         <h2>Novo Pedido</h2>
                     </div>
-                    <form>
+                    <form id="formPedido">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="numeroPedido">Número do Pedido *</label>
-                                <input type="text" id="numeroPedido" placeholder="Ex: #001" required>
+                                <input type="text" id="numeroPedido" placeholder="#001" required>
                             </div>
                             <div class="form-group">
                                 <label for="dataPedido">Data do Pedido *</label>
@@ -153,7 +157,7 @@
                     
                     <div class="search-bar">
                         <input type="text" placeholder="Buscar pedido...">
-                        <button class="btn btn-primary">Buscar</button>
+                        <button id="btnBuscar" class="btn btn-primary">Buscar</button>
                     </div>
 
                     <div class="table-responsive">
@@ -170,25 +174,8 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>#001</td>
-                                    <td>Empresa ABC Ltda</td>
-                                    <td>20/11/2025</td>
-                                    <td>R$ 5.200,00</td>
-                                    <td><span style="color: #28a745;">Concluído</span></td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Ver</button>
-                                        <button class="btn btn-sm btn-delete">Cancelar</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>#002</td>
-                                    <td>Construtora XYZ</td>
-                                    <td>19/11/2025</td>
-                                    <td>R$ 8.900,00</td>
-                                    <td><span style="color: #ffc107;">Processando</span></td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Ver</button>
-                                        <button class="btn btn-sm btn-delete">Cancelar</button>
+                                    <td colspan="6" style="text-align: center; padding: 20px;">
+                                        Carregando pedidos...
                                     </td>
                                 </tr>
                             </tbody>
@@ -198,5 +185,20 @@
             </div>
         </main>
     </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="../config/firebase-config.js"></script>
+    
+    <!--<script src="../controllers/AuthController.js"></script>-->
+   
+    
+    <script src="../assets/js/mobile-menu.js"></script>
+    
+    <script>
+        authController.protegerPagina();
+    </script>
 </body>
 </html>

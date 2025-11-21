@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Brasil Uniforme</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
     <div class="dashboard">
@@ -20,7 +20,6 @@
                 <li><a href="pedidos.html"><span class="icon">📦</span> Pedidos</a></li>
                 <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
                 <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
-                <li><a href="financeiro.html"><span class="icon">💰</span> Financeiro</a></li>
                 <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
             </ul>
         </aside>
@@ -38,14 +37,14 @@
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-info">
-                            <h3>150</h3>
+                            <h3>15</h3>
                             <p>Pedidos Ativos</p>
                         </div>
                         <div class="stat-icon">📦</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
-                            <h3>85</h3>
+                            <h3>10</h3>
                             <p>Clientes</p>
                         </div>
                         <div class="stat-icon">🏪</div>
@@ -59,7 +58,7 @@
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
-                            <h3>42</h3>
+                            <h3>10</h3>
                             <p>Funcionários</p>
                         </div>
                         <div class="stat-icon">👥</div>
@@ -110,5 +109,18 @@
             </div>
         </main>
     </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <script src="../config/firebase-config.js"></script>
+    
+    <!--<script src="../controllers/AuthController.js"></script>-->
+    
+    <script src="../assets/js/mobile-menu.js"></script>
+    
+    <script>
+        authController.protegerPagina();
+    </script>
 </body>
 </html>

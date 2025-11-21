@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Clientes - Brasil Uniforme</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
     <div class="dashboard">
@@ -21,7 +21,7 @@
                 <li><a href="clientes.html" class="active"><span class="icon">🏪</span> Clientes</a></li>
                 <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
                 <li><a href="financeiro.html"><span class="icon">💰</span> Financeiro</a></li>
-                <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
+                <li><a href="javascript:void(0)" onclick="logout()"><span class="icon">🚪</span> Sair</a></li>
             </ul>
         </aside>
 
@@ -35,11 +35,15 @@
             </header>
 
             <div class="content">
+                <div id="loading" style="display: none;">
+                    <p>Carregando...</p>
+                </div>
+
                 <div class="card">
                     <div class="card-header">
                         <h2>Novo Cliente</h2>
                     </div>
-                    <form>
+                    <form id="formCliente">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="tipoCliente">Tipo de Cliente *</label>
@@ -108,33 +112,13 @@
                                 <label for="estado">Estado</label>
                                 <select id="estado">
                                     <option value="">Selecione...</option>
-                                    <option value="AC">Acre</option>
-                                    <option value="AL">Alagoas</option>
-                                    <option value="AP">Amapá</option>
-                                    <option value="AM">Amazonas</option>
-                                    <option value="BA">Bahia</option>
-                                    <option value="CE">Ceará</option>
-                                    <option value="DF">Distrito Federal</option>
-                                    <option value="ES">Espírito Santo</option>
-                                    <option value="GO">Goiás</option>
-                                    <option value="MA">Maranhão</option>
-                                    <option value="MT">Mato Grosso</option>
                                     <option value="MS">Mato Grosso do Sul</option>
-                                    <option value="MG">Minas Gerais</option>
-                                    <option value="PA">Pará</option>
-                                    <option value="PB">Paraíba</option>
-                                    <option value="PR">Paraná</option>
-                                    <option value="PE">Pernambuco</option>
-                                    <option value="PI">Piauí</option>
-                                    <option value="RJ">Rio de Janeiro</option>
-                                    <option value="RN">Rio Grande do Norte</option>
-                                    <option value="RS">Rio Grande do Sul</option>
-                                    <option value="RO">Rondônia</option>
-                                    <option value="RR">Roraima</option>
-                                    <option value="SC">Santa Catarina</option>
                                     <option value="SP">São Paulo</option>
-                                    <option value="SE">Sergipe</option>
-                                    <option value="TO">Tocantins</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="RS">Rio Grande do Sul</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -162,7 +146,7 @@
                     
                     <div class="search-bar">
                         <input type="text" placeholder="Buscar cliente...">
-                        <button class="btn btn-primary">Buscar</button>
+                        <button id="btnBuscar" class="btn btn-primary">Buscar</button>
                     </div>
 
                     <div class="table-responsive">
@@ -179,25 +163,8 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Empresa ABC Ltda</td>
-                                    <td>12.345.678/0001-90</td>
-                                    <td>contato@empresaabc.com</td>
-                                    <td>(67) 3321-4567</td>
-                                    <td>Campo Grande - MS</td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Editar</button>
-                                        <button class="btn btn-sm btn-delete">Excluir</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Construtora XYZ</td>
-                                    <td>98.765.432/0001-10</td>
-                                    <td>contato@xyzconst.com</td>
-                                    <td>(67) 3456-7890</td>
-                                    <td>Dourados - MS</td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Editar</button>
-                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    <td colspan="6" style="text-align: center; padding: 20px;">
+                                        Carregando clientes...
                                     </td>
                                 </tr>
                             </tbody>
@@ -207,5 +174,22 @@
             </div>
         </main>
     </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="../config/firebase-config.js"></script>
+    
+    <!--<script src="../controllers/AuthController.js"></script>-->
+    
+    <script src="../models/Cliente.js"></script>
+    
+    
+    <script src="../assets/js/mobile-menu.js"></script>
+    
+    <script>
+        authController.protegerPagina();
+    </script>
 </body>
 </html>

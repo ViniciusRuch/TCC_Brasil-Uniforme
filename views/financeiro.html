@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Financeiro - Brasil Uniforme</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
     <div class="dashboard">
@@ -21,7 +21,7 @@
                 <li><a href="clientes.html"><span class="icon">🏪</span> Clientes</a></li>
                 <li><a href="fornecedores.html"><span class="icon">🚚</span> Fornecedores</a></li>
                 <li><a href="financeiro.html" class="active"><span class="icon">💰</span> Financeiro</a></li>
-                <li><a href="login.html"><span class="icon">🚪</span> Sair</a></li>
+                <li><a href="javascript:void(0)" onclick="logout()"><span class="icon">🚪</span> Sair</a></li>
             </ul>
         </aside>
 
@@ -35,6 +35,10 @@
             </header>
 
             <div class="content">
+                <div id="loading" style="display: none;">
+                    <p>Carregando...</p>
+                </div>
+
                 <div class="stats-grid">
                     <div class="stat-card" style="background: linear-gradient(135deg, #28a745, #20c997);">
                         <div class="stat-info">
@@ -70,7 +74,7 @@
                     <div class="card-header">
                         <h2>Novo Lançamento Financeiro</h2>
                     </div>
-                    <form>
+                    <form id="formFinanceiro">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="tipoLancamento">Tipo de Lançamento *</label>
@@ -194,7 +198,7 @@
                             <option value="receita">Receitas</option>
                             <option value="despesa">Despesas</option>
                         </select>
-                        <button class="btn btn-primary">Filtrar</button>
+                        <button id="btnFiltrar" class="btn btn-primary">Filtrar</button>
                     </div>
 
                     <div class="table-responsive">
@@ -212,63 +216,8 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>20/11/2025</td>
-                                    <td><span style="color: #28a745; font-weight: bold;">▲ Receita</span></td>
-                                    <td>Venda de Produtos</td>
-                                    <td>Pedido #001 - Empresa ABC</td>
-                                    <td style="color: #28a745; font-weight: bold;">+ R$ 5.200,00</td>
-                                    <td><span style="color: #28a745;">✓ Pago</span></td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Ver</button>
-                                        <button class="btn btn-sm btn-delete">Excluir</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>19/11/2025</td>
-                                    <td><span style="color: #dc3545; font-weight: bold;">▼ Despesa</span></td>
-                                    <td>Fornecedores</td>
-                                    <td>Compra de Tecidos - Tecidos Brasil</td>
-                                    <td style="color: #dc3545; font-weight: bold;">- R$ 3.400,00</td>
-                                    <td><span style="color: #28a745;">✓ Pago</span></td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Ver</button>
-                                        <button class="btn btn-sm btn-delete">Excluir</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>18/11/2025</td>
-                                    <td><span style="color: #28a745; font-weight: bold;">▲ Receita</span></td>
-                                    <td>Venda de Produtos</td>
-                                    <td>Pedido #002 - Construtora XYZ</td>
-                                    <td style="color: #28a745; font-weight: bold;">+ R$ 8.900,00</td>
-                                    <td><span style="color: #ffc107;">⏱ Pendente</span></td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Ver</button>
-                                        <button class="btn btn-sm btn-delete">Excluir</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>15/11/2025</td>
-                                    <td><span style="color: #dc3545; font-weight: bold;">▼ Despesa</span></td>
-                                    <td>Salários</td>
-                                    <td>Pagamento Folha - Novembro/2025</td>
-                                    <td style="color: #dc3545; font-weight: bold;">- R$ 28.500,00</td>
-                                    <td><span style="color: #28a745;">✓ Pago</span></td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Ver</button>
-                                        <button class="btn btn-sm btn-delete">Excluir</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>10/11/2025</td>
-                                    <td><span style="color: #dc3545; font-weight: bold;">▼ Despesa</span></td>
-                                    <td>Aluguel</td>
-                                    <td>Aluguel Loja - Novembro/2025</td>
-                                    <td style="color: #dc3545; font-weight: bold;">- R$ 4.500,00</td>
-                                    <td><span style="color: #28a745;">✓ Pago</span></td>
-                                    <td class="actions">
-                                        <button class="btn btn-sm btn-edit">Ver</button>
-                                        <button class="btn btn-sm btn-delete">Excluir</button>
+                                    <td colspan="7" style="text-align: center; padding: 20px;">
+                                        Carregando movimentações...
                                     </td>
                                 </tr>
                             </tbody>
@@ -276,7 +225,7 @@
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
                     <div class="card">
                         <div class="card-header">
                             <h2>Contas a Receber</h2>
@@ -301,15 +250,11 @@
                                         <td>28/11/2025</td>
                                         <td style="color: #28a745;">R$ 6.800,00</td>
                                     </tr>
-                                    <tr>
-                                        <td>Escola Aprender</td>
-                                        <td>30/11/2025</td>
-                                        <td style="color: #28a745;">R$ 15.500,00</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
+
                     <div class="card">
                         <div class="card-header">
                             <h2>Contas a Pagar</h2>
@@ -334,11 +279,6 @@
                                         <td>18/11/2025</td>
                                         <td style="color: #dc3545; font-weight: bold;">R$ 1.850,00</td>
                                     </tr>
-                                    <tr>
-                                        <td>Água e Esgoto</td>
-                                        <td>25/11/2025</td>
-                                        <td style="color: #dc3545;">R$ 380,00</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -347,5 +287,21 @@
             </div>
         </main>
     </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="../config/firebase-config.js"></script>
+    
+    <!--<script src="../controllers/AuthController.js"></script>-->
+    
+
+    
+    <script src="../assets/js/mobile-menu.js"></script>
+    
+    <script>
+        authController.protegerPagina();
+    </script>
 </body>
 </html>

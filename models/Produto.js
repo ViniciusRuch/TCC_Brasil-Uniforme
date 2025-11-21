@@ -84,10 +84,6 @@ class Produto {
         };
     }
 
-    /**
-     * Salva o produto no banco de dados
-     * @returns {Promise<string>} - ID do produto salvo
-     */
     async salvar() {
         try {
             const validacao = this.validar();
